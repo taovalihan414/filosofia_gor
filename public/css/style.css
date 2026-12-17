@@ -191,20 +191,20 @@ img { display: block; max-width: 100%; }
   gap: 26px;
   height: 64px;
   padding: 0 12px 0 18px;
-  background: linear-gradient(150deg, rgba(7, 34, 44, .84), rgba(6, 32, 41, .68));
-  backdrop-filter: blur(22px) saturate(155%);
-  -webkit-backdrop-filter: blur(22px) saturate(155%);
-  border: 1px solid rgba(255, 255, 255, .15);
+  background: linear-gradient(150deg, rgba(251, 247, 238, .92), rgba(247, 242, 233, .8));
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, .95);
   border-radius: 999px;
-  box-shadow: 0 18px 46px rgba(2, 12, 18, .42), inset 0 1px 0 rgba(255, 255, 255, .16);
+  box-shadow: 0 18px 46px rgba(120, 92, 60, .22), inset 0 1px 0 rgba(255, 255, 255, .95);
   transition: background .3s, box-shadow .3s;
 }
 .nav.scrolled .nav__inner {
-  background: linear-gradient(150deg, rgba(7, 34, 44, .94), rgba(6, 32, 41, .88));
-  box-shadow: 0 24px 54px rgba(2, 12, 18, .52), inset 0 1px 0 rgba(255, 255, 255, .16);
+  background: linear-gradient(150deg, rgba(251, 247, 238, .98), rgba(247, 242, 233, .93));
+  box-shadow: 0 24px 54px rgba(120, 92, 60, .26), inset 0 1px 0 rgba(255, 255, 255, .95);
 }
 
-.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #f2ecdd; }
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #2e2a23; }
 
 .logo__mark {
   display: grid;
@@ -228,13 +228,13 @@ img { display: block; max-width: 100%; }
   flex-direction: column;
 }
 .logo__line { white-space: nowrap; }
-.logo__line em { color: var(--gold-2); font-style: normal; }
-.logo__sub { font-family: var(--font-body); font-weight: 500; font-size: 10.5px; color: rgba(242, 236, 221, .62); letter-spacing: .14em; text-transform: uppercase; }
+.logo__line em { color: var(--terra-2); font-style: normal; }
+.logo__sub { font-family: var(--font-body); font-weight: 500; font-size: 10.5px; color: #8a7f6d; letter-spacing: .14em; text-transform: uppercase; }
 
 .menu { display: flex; gap: 26px; margin-left: auto; }
 
 .menu a {
-  color: #e7dfcd;
+  color: #4a443a;
   text-decoration: none;
   font-size: 12.5px;
   font-weight: 700;
@@ -249,28 +249,28 @@ img { display: block; max-width: 100%; }
   position: absolute;
   left: 0; bottom: 0;
   width: 100%; height: 2px;
-  background: var(--gold);
+  background: var(--terra);
   border-radius: 2px;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform .25s;
 }
 .menu a:hover::after, .menu a.active::after { transform: scaleX(1); }
-.menu a:hover, .menu a.active { color: var(--gold-2); }
+.menu a:hover, .menu a.active { color: var(--terra-2); }
 
 .nav__phone {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #f2ecdd;
+  color: #2e2a23;
   text-decoration: none;
   font-weight: 700;
   font-size: 13.5px;
   letter-spacing: .02em;
   transition: color .2s;
 }
-.nav__phone svg { color: var(--gold); }
-.nav__phone:hover { color: var(--gold-2); }
+.nav__phone svg { color: var(--terra); }
+.nav__phone:hover { color: var(--terra-2); }
 
 /* Шестиугольная золотая кнопка в капсуле */
 .nav__cta {
@@ -1584,7 +1584,6 @@ section { position: relative; }
 .footer__inner .logo__sub { display: none; }
 .footer__inner .logo { color: #2e2a23; }
 .footer__inner .logo__line em { color: var(--terra-2); }
-.footer__colophon { display: inline-flex; align-items: center; gap: 6px; }
 .footer__admin {
   color: #a09480;
   text-decoration: none;
