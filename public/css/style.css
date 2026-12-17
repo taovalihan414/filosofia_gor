@@ -184,11 +184,11 @@ img { display: block; max-width: 100%; }
 }
 
 .nav__inner {
-  width: min(1240px, calc(100% - 36px));
+  width: min(1300px, calc(100% - 32px));
   margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 24px;
   height: 64px;
   padding: 0 12px 0 18px;
   background: linear-gradient(150deg, rgba(251, 247, 238, .92), rgba(247, 242, 233, .8));
@@ -231,14 +231,14 @@ img { display: block; max-width: 100%; }
 .logo__line em { color: var(--terra-2); font-style: normal; }
 .logo__sub { font-family: var(--font-body); font-weight: 500; font-size: 10.5px; color: #8a7f6d; letter-spacing: .14em; text-transform: uppercase; }
 
-.menu { display: flex; gap: 26px; margin-left: auto; }
+.menu { display: flex; gap: 21px; margin-left: auto; }
 
 .menu a {
   color: #4a443a;
   text-decoration: none;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: .13em;
+  letter-spacing: .11em;
   text-transform: uppercase;
   padding: 6px 0;
   position: relative;
@@ -272,12 +272,33 @@ img { display: block; max-width: 100%; }
 .nav__phone svg { color: var(--terra); }
 .nav__phone:hover { color: var(--terra-2); }
 
-/* Шестиугольная золотая кнопка в капсуле */
+/* Шестиугольная кнопка с горой и блеском — «не как у всех» */
 .nav__cta {
+  position: relative;
   padding: 15px 34px;
   font-size: 12px;
+  gap: 9px;
   clip-path: var(--hex);
   border-radius: 0;
+  overflow: hidden;
+}
+.nav__cta svg { flex: none; }
+.nav__cta::before {
+  content: '';
+  position: absolute;
+  top: -25%; bottom: -25%; left: -95%;
+  width: 55%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .8), transparent);
+  transform: skewX(-22deg);
+  transition: left .55s ease;
+  pointer-events: none;
+}
+.nav__cta:hover { transform: translateY(-2px); }
+.nav__cta:hover::before { left: 140%; }
+
+/* На узких окнах телефон прячем, чтобы элементы не наслаивались */
+@media (max-width: 1350px) {
+  .nav__phone { display: none; }
 }
 
 .burger {
@@ -1548,22 +1569,55 @@ section { position: relative; }
   flex-wrap: wrap;
 }
 
-.footer__phone { display: inline-flex; align-items: center; gap: 20px; color: #2e2a23; text-decoration: none; }
+.footer__phone { display: inline-flex; align-items: center; gap: 22px; color: #2e2a23; text-decoration: none; }
+
+.footer__phone-text { display: flex; flex-direction: column; gap: 7px; }
 
 .footer__phone-icon {
   display: grid;
   place-items: center;
-  width: 56px; height: 62px;
-  background: var(--terra);
+  width: 58px; height: 64px;
+  background: linear-gradient(150deg, var(--terra), var(--terra-2));
   clip-path: var(--hex);
   color: #fff;
   flex: none;
   transition: background .25s, transform .25s;
 }
-.footer__phone:hover .footer__phone-icon { background: var(--terra-2); transform: rotate(-6deg); }
+.footer__phone:hover .footer__phone-icon { background: linear-gradient(150deg, var(--terra-2), #8f4526); transform: rotate(-6deg) scale(1.05); }
 
-.footer__phone-num { font-family: var(--font-display); font-weight: 600; font-size: clamp(22px, 3vw, 34px); letter-spacing: .02em; color: #2e2a23; }
-.footer__phone-num em { font-style: normal; color: var(--terra-2); }
+.footer__phone-num { font-family: var(--font-display); font-weight: 600; font-size: clamp(24px, 3vw, 36px); letter-spacing: .02em; color: #2e2a23; line-height: 1; }
+.footer__phone-num em {
+  font-style: normal;
+  background: linear-gradient(115deg, var(--terra-2), var(--gold-2) 55%, var(--gold-deep));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* «Живой» индикатор: пульсирующая точка — мы на линии */
+.footer__phone-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: #7c7263;
+}
+.footer__phone-live i {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: #4caf7d;
+  box-shadow: 0 0 0 0 rgba(76, 175, 125, .55);
+  animation: livePulse 2.2s infinite;
+  flex: none;
+}
+@keyframes livePulse {
+  70% { box-shadow: 0 0 0 10px rgba(76, 175, 125, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(76, 175, 125, 0); }
+}
 
 .footer__cta { background: var(--terra); color: #fff; box-shadow: 0 14px 32px rgba(199, 123, 79, .3); }
 .footer__cta:hover { background: var(--terra-2); transform: translateY(-2px); }
@@ -1720,7 +1774,8 @@ section { position: relative; }
   .contacts-grid { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 920px) {
+/* Бургер-меню включается раньше — чтобы пункты не наслаивались */
+@media (max-width: 1120px) {
   .menu {
     position: fixed;
     top: 0; right: 0; bottom: 0;
@@ -1762,7 +1817,9 @@ section { position: relative; }
   .nav__phone, .nav__cta { display: none; }
   .burger { display: flex; }
   .nav__inner { height: 62px; gap: 16px; padding: 0 10px 0 14px; }
+}
 
+@media (max-width: 920px) {
   .hero { min-height: auto; }
   .hero__inner { padding: 116px 0 120px; }
   .hero__panel { padding: 30px 26px; }
@@ -1798,6 +1855,7 @@ section { position: relative; }
   .stat { padding: 16px 14px; }
   .cabin__foot { flex-direction: column; align-items: flex-start; }
   .footer__phone-row { justify-content: center; text-align: center; }
+  .footer__phone { flex-direction: column; text-align: center; }
   .contact-line { grid-template-columns: 1fr; gap: 2px; }
   .footer__inner { justify-content: center; text-align: center; }
 }
