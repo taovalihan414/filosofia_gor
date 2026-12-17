@@ -210,9 +210,6 @@ img { display: block; max-width: 100%; }
   display: grid;
   place-items: center;
   width: 44px; height: 44px;
-  border-radius: 15px;
-  background: linear-gradient(150deg, var(--gold-2), var(--gold) 55%, var(--gold-deep));
-  box-shadow: 0 8px 22px rgba(214, 168, 79, .45), inset 0 1px 0 rgba(255, 255, 255, .55);
   flex: none;
   transition: transform .3s;
 }
@@ -272,29 +269,16 @@ img { display: block; max-width: 100%; }
 .nav__phone svg { color: var(--terra); }
 .nav__phone:hover { color: var(--terra-2); }
 
-/* Шестиугольная кнопка с горой и блеском — «не как у всех» */
+/* Кнопка бронирования: золотая пилюля со стрелкой */
 .nav__cta {
-  position: relative;
-  padding: 15px 34px;
+  padding: 13px 25px 13px 22px;
   font-size: 12px;
-  gap: 9px;
-  clip-path: var(--hex);
-  border-radius: 0;
-  overflow: hidden;
+  gap: 8px;
+  box-shadow: 0 10px 26px rgba(214, 168, 79, .38), inset 0 1px 0 rgba(255, 255, 255, .5);
 }
-.nav__cta svg { flex: none; }
-.nav__cta::before {
-  content: '';
-  position: absolute;
-  top: -25%; bottom: -25%; left: -95%;
-  width: 55%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .8), transparent);
-  transform: skewX(-22deg);
-  transition: left .55s ease;
-  pointer-events: none;
-}
-.nav__cta:hover { transform: translateY(-2px); }
-.nav__cta:hover::before { left: 140%; }
+.nav__cta svg { flex: none; transition: transform .25s; }
+.nav__cta:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.nav__cta:hover svg { transform: translateX(4px); }
 
 /* На узких окнах телефон прячем, чтобы элементы не наслаивались */
 @media (max-width: 1350px) {
@@ -1196,135 +1180,74 @@ section { position: relative; }
 .booking-note { font-size: 12.5px; color: #a09781; margin-top: 12px; }
 
 /* ============================================================
-   Отзывы гостей: карусель со стрелками и точками
+   Галерея: редакционная сетка фото с подписями при наведении
    ============================================================ */
-.reviews {
+.gallery {
   position: relative;
-  padding: 100px 0 96px;
+  padding: 110px 0 100px;
   background: linear-gradient(180deg, #fbf7ee 0%, #f3ebd8 100%);
   overflow: hidden;
 }
-.reviews .sec-kicker { color: var(--terra); }
-.reviews .sec-kicker::before { background: var(--terra); }
-.reviews .sec-title { color: #2e2a23; }
-.reviews .sec-sub { color: #6b6355; }
-.reviews .sec-head { margin-bottom: 44px; }
+.gallery .sec-kicker { color: var(--terra); }
+.gallery .sec-kicker::before { background: var(--terra); }
+.gallery .sec-title { color: #2e2a23; }
+.gallery .sec-sub { color: #6b6355; }
+.gallery .sec-head { margin-bottom: 48px; }
 
-.reviews__blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(90px);
-  pointer-events: none;
-}
-.reviews__blob--1 {
-  width: 420px; height: 420px;
-  right: -160px; top: -70px;
-  background: radial-gradient(circle, rgba(214, 168, 79, .18), transparent 70%);
-}
-.reviews__blob--2 {
-  width: 400px; height: 400px;
-  left: -160px; bottom: -140px;
-  background: radial-gradient(circle, rgba(199, 123, 79, .13), transparent 70%);
-}
-
-.reviews__wrap {
-  position: relative;
-  z-index: 1;
-  max-width: 780px;
-  margin: 0 auto;
-}
-
-.reviews__viewport { overflow: hidden; border-radius: 26px; }
-
-.reviews__track {
-  display: flex;
-  transition: transform .55s cubic-bezier(.4, 0, .2, 1);
-}
-
-.review {
-  flex: 0 0 100%;
-  background: #fff;
-  border: 1px solid rgba(255, 255, 255, .8);
-  border-radius: 26px;
-  padding: 42px 52px 38px;
-  box-shadow: 0 18px 50px rgba(120, 92, 60, .12);
-  text-align: center;
-}
-
-.review__stars { display: flex; justify-content: center; gap: 4px; color: var(--gold); margin-bottom: 20px; }
-
-.review__text {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 19.5px;
-  line-height: 1.72;
-  color: #2e2a23;
-}
-
-.review__author {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 26px;
-  text-align: left;
-}
-.review__author b { display: block; font-size: 15px; color: #2e2a23; }
-.review__author div span { display: block; font-size: 13px; color: #8a7f6d; margin-top: 2px; }
-
-.review__avatar {
+.gallery__grid {
   display: grid;
-  place-items: center;
-  width: 52px; height: 52px;
-  border-radius: 50%;
-  color: #fff;
-  font-size: 14.5px;
-  font-weight: 800;
-  letter-spacing: .04em;
-  flex: none;
-}
-.review__avatar--gold { background: var(--gold-deep); }
-.review__avatar--terra { background: var(--terra); }
-.review__avatar--teal { background: #2e6470; }
-.review__avatar--moss { background: #7d7a4f; }
-
-.reviews__nav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 225px;
+  grid-auto-flow: dense;
   gap: 18px;
-  margin-top: 26px;
 }
-
-.reviews__arrow {
-  display: grid;
-  place-items: center;
-  width: 44px; height: 44px;
-  border-radius: 50%;
-  background: #fff;
-  border: 1px solid rgba(46, 42, 35, .16);
-  color: #2e2a23;
-  cursor: pointer;
-  transition: color .2s, border-color .2s, background .2s, transform .2s;
+.gallery__item {
+  position: relative;
+  margin: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(120, 92, 60, .14);
 }
-.reviews__arrow:hover { background: var(--terra); border-color: var(--terra); color: #fff; transform: translateY(-2px); }
-
-.reviews__dots { display: flex; align-items: center; gap: 8px; }
-
-.reviews__dot {
-  width: 9px; height: 9px;
-  border-radius: 999px;
-  border: 0;
-  padding: 0;
-  background: rgba(46, 42, 35, .18);
-  cursor: pointer;
-  transition: background .25s, width .25s;
+.gallery__item--big { grid-column: span 2; grid-row: span 2; }
+.gallery__item--wide { grid-column: span 2; }
+.gallery__item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .7s ease;
 }
-.reviews__dot.active { width: 26px; background: var(--terra); }
+.gallery__item:hover img { transform: scale(1.06); }
+.gallery__item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(200deg, rgba(6, 32, 41, 0) 48%, rgba(6, 32, 41, .6));
+  opacity: .6;
+  transition: opacity .3s;
+}
+.gallery__item:hover::after { opacity: 1; }
+.gallery__item figcaption {
+  position: absolute;
+  left: 18px; bottom: 15px; z-index: 2;
+  color: #fff;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 16.5px;
+  letter-spacing: .02em;
+  transform: translateY(8px);
+  opacity: 0;
+  transition: transform .3s, opacity .3s;
+}
+.gallery__item:hover figcaption { transform: none; opacity: 1; }
 
-@media (max-width: 700px) {
-  .review { padding: 30px 26px 30px; }
-  .review__text { font-size: 17px; }
+@media (max-width: 1000px) {
+  .gallery__grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 200px; }
+}
+@media (max-width: 620px) {
+  .gallery__grid { grid-template-columns: 1fr; grid-auto-rows: 215px; }
+  .gallery__item--big, .gallery__item--wide { grid-column: span 1; grid-row: span 1; }
+  .gallery__item figcaption { opacity: 1; transform: none; }
 }
 
 /* ============================================================
@@ -1574,16 +1497,31 @@ section { position: relative; }
 .footer__phone-text { display: flex; flex-direction: column; gap: 7px; }
 
 .footer__phone-icon {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 58px; height: 64px;
+  width: 64px; height: 64px;
+  border-radius: 50%;
   background: linear-gradient(150deg, var(--terra), var(--terra-2));
-  clip-path: var(--hex);
   color: #fff;
   flex: none;
-  transition: background .25s, transform .25s;
+  box-shadow: 0 14px 30px rgba(199, 123, 79, .4);
+  transition: transform .25s, background .25s;
 }
-.footer__phone:hover .footer__phone-icon { background: linear-gradient(150deg, var(--terra-2), #8f4526); transform: rotate(-6deg) scale(1.05); }
+.footer__phone-icon::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 2px solid rgba(199, 123, 79, .5);
+  animation: phonePulse 2.4s infinite;
+}
+@keyframes phonePulse {
+  0% { transform: scale(.9); opacity: 1; }
+  70% { transform: scale(1.22); opacity: 0; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+.footer__phone:hover .footer__phone-icon { background: linear-gradient(150deg, var(--terra-2), #8f4526); transform: scale(1.07); }
 
 .footer__phone-num { font-family: var(--font-display); font-weight: 600; font-size: clamp(24px, 3vw, 36px); letter-spacing: .02em; color: #2e2a23; line-height: 1; }
 .footer__phone-num em {

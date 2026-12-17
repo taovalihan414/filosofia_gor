@@ -560,7 +560,7 @@ function initNav() {
       }
     });
   }, { rootMargin: '-40% 0px -55% 0px' });
-  ['about', 'cabins', 'booking', 'services', 'reviews', 'contacts'].forEach(id => spy.observe(document.getElementById(id)));
+  ['about', 'cabins', 'booking', 'services', 'gallery', 'contacts'].forEach(id => spy.observe(document.getElementById(id)));
 }
 
 /* ---------- Появление при скролле ---------- */
@@ -574,41 +574,6 @@ function initReveal() {
     });
   }, { threshold: 0.12 });
   $$('.reveal').forEach(el => io.observe(el));
-}
-
-/* ---------- Отзывы: карусель ---------- */
-function initReviews() {
-  const track = $('#reviews-track');
-  const dotsBox = $('#rev-dots');
-  const slides = $$('.review', track);
-  const wrap = $('.reviews__wrap');
-  let idx = 0;
-  let timer = null;
-
-  dotsBox.innerHTML = slides.map((_, i) =>
-    `<button type="button" class="reviews__dot" aria-label="Отзыв ${i + 1}"></button>`
-  ).join('');
-  const dots = $$('.reviews__dot', dotsBox);
-
-  function go(i) {
-    idx = (i + slides.length) % slides.length;
-    track.style.transform = `translateX(-${idx * 100}%)`;
-    dots.forEach((d, j) => d.classList.toggle('active', j === idx));
-  }
-
-  function restart() {
-    clearInterval(timer);
-    timer = setInterval(() => go(idx + 1), 6000);
-  }
-
-  $('#rev-prev').addEventListener('click', () => { go(idx - 1); restart(); });
-  $('#rev-next').addEventListener('click', () => { go(idx + 1); restart(); });
-  dots.forEach((d, j) => d.addEventListener('click', () => { go(j); restart(); }));
-  wrap.addEventListener('mouseenter', () => clearInterval(timer));
-  wrap.addEventListener('mouseleave', restart);
-
-  go(0);
-  restart();
 }
 
 /* ---------- Запуск ---------- */
@@ -629,7 +594,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderCabinOptions();
   initModal();
   initBookingForm();
-  initReviews();
   initNav();
   initReveal();
   initHeroParallax();
