@@ -237,7 +237,6 @@ async function refreshBookings() {
   const res = await api('/api/bookings');
   if (res.ok) {
     state.bookings = res.bookings;
-    renderBookings();
     renderCalendar();
     updateSummary();
   }
@@ -402,28 +401,6 @@ function updateSummary() {
   }
 }
 
-/* ---------- Список броней ---------- */
-function renderBookings() {
-  const list = $('#bookings-list');
-  const items = state.bookings;
-  $('#bookings-count').textContent = items.length;
-
-  if (!items.length) {
-    list.innerHTML = '<p class="bookings-empty">Пока пусто — ваша бронь появится здесь после подтверждения.</p>';
-    return;
-  }
-  list.innerHTML = items.map(b => {
-    const c = cabinById(b.cabinId) || { name: '—' };
-    const nights = Math.round((parseISO(b.checkOutDate) - parseISO(b.checkInDate)) / 864e5);
-    return `<div class="booking-row">
-      <div class="booking-row__guest"><strong>${b.guestName}</strong>${b.demo ? '<span class="badge badge--demo">демо</span>' : ''}<span class="booking-row__phone">${b.guestPhone}</span></div>
-      <div class="booking-row__cabin">${c.name}</div>
-      <div class="booking-row__dates">${fmtDateShort(b.checkInDate)} — ${fmtDateShort(b.checkOutDate)} <span>· ${pluralNights(nights)}</span></div>
-      <div class="booking-row__total">${fmtMoney(b.totalPrice)}</div>
-    </div>`;
-  }).join('');
-}
-
 /* ---------- Отправка брони ---------- */
 function initBookingForm() {
   const btn = $('#confirm-btn');
@@ -583,7 +560,7 @@ function initNav() {
       }
     });
   }, { rootMargin: '-40% 0px -55% 0px' });
-  ['about', 'cabins', 'booking', 'services', 'contacts'].forEach(id => spy.observe(document.getElementById(id)));
+  ['about', 'cabins', 'booking', 'services', 'reviews', 'contacts'].forEach(id => spy.observe(document.getElementById(id)));
 }
 
 /* ---------- Появление при скролле ---------- */
@@ -599,13 +576,39 @@ function initReveal() {
   $$('.reveal').forEach(el => io.observe(el));
 }
 
-/* ---------- Демо-данные ---------- */
-function initDemo() {
-  $('#clear-demo').addEventListener('click', async () => {
-    await api('/api/reset-demo', { method: 'POST' });
-    await refreshBookings();
-    toast('info', 'Демо-данные удалены', 'Список броней очищен. Можно тестировать бронирование с чистого листа.');
-  });
+/* ---------- Отзывы: карусель ---------- */
+function initReviews() {
+  const track = $('#reviews-track');
+  const dotsBox = $('#rev-dots');
+  const slides = $$('.review', track);
+  const wrap = $('.reviews__wrap');
+  let idx = 0;
+  let timer = null;
+
+  dotsBox.innerHTML = slides.map((_, i) =>
+    `<button type="button" class="reviews__dot" aria-label="Отзыв ${i + 1}"></button>`
+  ).join('');
+  const dots = $$('.reviews__dot', dotsBox);
+
+  function go(i) {
+    idx = (i + slides.length) % slides.length;
+    track.style.transform = `translateX(-${idx * 100}%)`;
+    dots.forEach((d, j) => d.classList.toggle('active', j === idx));
+  }
+
+  function restart() {
+    clearInterval(timer);
+    timer = setInterval(() => go(idx + 1), 6000);
+  }
+
+  $('#rev-prev').addEventListener('click', () => { go(idx - 1); restart(); });
+  $('#rev-next').addEventListener('click', () => { go(idx + 1); restart(); });
+  dots.forEach((d, j) => d.addEventListener('click', () => { go(j); restart(); }));
+  wrap.addEventListener('mouseenter', () => clearInterval(timer));
+  wrap.addEventListener('mouseleave', restart);
+
+  go(0);
+  restart();
 }
 
 /* ---------- Запуск ---------- */
@@ -626,7 +629,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderCabinOptions();
   initModal();
   initBookingForm();
-  initDemo();
+  initReviews();
   initNav();
   initReveal();
   initHeroParallax();
