@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Философия гор — гостевой дом в Баксанском ущелье, Кабардино-Балкария</title>
+  <meta name="description" content="Шале и номера на берегу Баксана в 40 минутах от Эльбруса. Онлайн-бронирование, джип-туры, конные прогулки, баня с купелью.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 2 L58 16 L58 48 L32 62 L6 48 L6 16 Z' fill='%23d6a84f'/%3E%3Cpath d='M14 44 L26 24 L34 37 L40 28 L50 44 Z' fill='%23062229'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Unbounded:wght@400;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=7">
+</head>
+<body>
+
+  <!-- Верхняя навигация -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#top" class="logo" aria-label="Философия гор — на главную">
+        <span class="logo__mark">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18 L9 8 L13 14 L16 10 L21 18 Z"/></svg>
+        </span>
+        <span class="logo__name"><span class="logo__line">Философия <em>гор</em></span><span class="logo__sub">гостевой дом · КБР</span></span>
+      </a>
+      <nav class="menu" id="menu">
+        <a href="#about">О комплексе</a>
+        <a href="#cabins">Домики</a>
+        <a href="#booking">Бронирование</a>
+        <a href="#services">Услуги</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a href="tel:+79275013105" class="nav__phone">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.7 1.9z"/></svg>
+        +7 (927) 501-31-05
+      </a>
+      <a href="#booking" class="btn btn--primary nav__cta">Забронировать</a>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Герой: полноэкранное фото гор + стеклянная панель + живые плавающие объекты -->
+  <section class="hero" id="top">
+    <div class="hero__bg">
+      <img src="img/hero-peak.jpg" alt="Заснеженная вершина Кавказа на закате">
+    </div>
+    <div class="hero__shade" aria-hidden="true"></div>
+
+    <div class="hero__inner">
+      <div class="hero__panel glass">
+        <span class="hero__badge">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+          9,1 из 10 — оценка гостей
+        </span>
+        <h1>Философия <span>гор</span></h1>
+        <p class="hero__tagline">Шале и комнаты на берегу реки Баксан — 40 минут до Эльбруса. Пруд с живой форелью, баня с купелью и панорамное кафе с видом на Кавказский хребет.</p>
+        <div class="hero__actions">
+          <a href="#cabins" class="btn btn--pill">Выбрать домик</a>
+          <a href="#services" class="btn btn--white">Услуги комплекса</a>
+        </div>
+        <div class="hero__chips">
+          <span class="chip chip--glass">Кабардино-Балкария, Тырныауз</span>
+          <span class="chip chip--glass">54 м до реки Баксан</span>
+          <span class="chip chip--glass">Заезд с 14:00</span>
+        </div>
+      </div>
+
+      <aside class="hero__side">
+        <div class="glass hero__card hero__card--1">
+          <b>5,0</b>
+          <span>рейтинг на картах<br>и у гостей дома</span>
+        </div>
+        <div class="glass hero__card hero__card--2">
+          <b>40 мин</b>
+          <span>до Эльбруса<br>по серпантину ущелья</span>
+        </div>
+        <figure class="hero__polar">
+          <img src="img/gallery-2.jpg" alt="Долина Баксана с дикими цветами">
+          <figcaption>долина Баксана <i>летом</i></figcaption>
+        </figure>
+        <div class="hero__sparks" aria-hidden="true">
+          <i style="--x:8%;  --y:14%; --s:5px; --d:0s"></i>
+          <i style="--x:26%; --y:6%;  --s:3px; --d:1.2s"></i>
+          <i style="--x:44%; --y:20%; --s:4px; --d:.6s"></i>
+          <i style="--x:64%; --y:9%;  --s:3px; --d:2s"></i>
+          <i style="--x:82%; --y:18%; --s:5px; --d:1.6s"></i>
+          <i style="--x:92%; --y:40%; --s:3px; --d:.3s"></i>
+          <i style="--x:16%; --y:72%; --s:4px; --d:2.4s"></i>
+          <i style="--x:72%; --y:82%; --s:3px; --d:1s"></i>
+        </div>
+      </aside>
+    </div>
+
+    <a href="#about" class="hero__scroll" aria-label="Листайте вниз">
+      <span>листайте вниз</span>
+      <i></i>
+    </a>
+  </section>
+
+  <!-- О комплексе: светлая кремовая секция (как в референсе) -->
+  <section class="about" id="about">
+    <div class="about__blob about__blob--1" aria-hidden="true"></div>
+    <div class="about__blob about__blob--2" aria-hidden="true"></div>
+
+    <div class="about__inner">
+      <div class="about__text reveal">
+        <span class="sec-kicker">О комплексе</span>
+        <h2 class="sec-title">Место, где горы<br>меняют ритм дней</h2>
+        <p>«Философия гор» — гостевой дом в Тырныаузе, у самого входа в Баксанское ущелье. Отдельные шале и уютные комнаты в 54 метрах от бурного Баксана; с террас открывается вид на Кавказский хребет, а после заката над Эльбрусом зажигаются звёзды.</p>
+        <p>На территории — живой пруд с радужной форелью, баня с купелью, беседки и кафе с панорамой на горы, где готовят блюда национальной и европейской кухни. Утро начинается с завтрака — он уже включён в стоимость, а вечером ждёт чай из горных трав, собранных у подножия Чегета.</p>
+
+        <div class="about__features">
+          <div class="feat">
+            <span class="feat__icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c3 0 3-3 6-3s3 3 6 3 3-3 6-3"/><path d="M2 17c3 0 3-3 6-3s3 3 6 3 3-3 6-3"/><path d="M14 9c1.5-2 4-2.5 6-2-.5 2-2 4-4.5 4.5"/></svg>
+            </span>
+            <b>Пруд с форелью</b>
+            <span>живая радужная форель — рыбалка прямо у террасы</span>
+          </div>
+          <div class="feat">
+            <span class="feat__icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M5 12V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M4 12v5a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4v-5"/><path d="M9 18v2M15 18v2"/></svg>
+            </span>
+            <b>Баня с купелью</b>
+            <span>парная, прохладная купель и вид на реку Баксан</span>
+          </div>
+          <div class="feat">
+            <span class="feat__icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8c1-4-3-6-5-3-2-3-6-1-5 3-3 1-3 5 0 6h10c3-1 3-5 0-6z"/><path d="M8 14v3a4 4 0 0 0 8 0v-3"/></svg>
+            </span>
+            <b>Панорамное кафе</b>
+            <span>хычины, лягман и утренний кофе лицом к хребту</span>
+          </div>
+          <div class="feat">
+            <span class="feat__icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18l-2 9H5l-2-9z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M12 3v1"/></svg>
+            </span>
+            <b>Завтрак включён</b>
+            <span>домашний сыр, лепёшки и травяной чай по утрам</span>
+          </div>
+        </div>
+
+        <blockquote class="about__quote">
+          <p>«Горы не торопят. Они просто напоминают: день можно начинать с тумана над рекой, а заканчивать — с чашкой чая и звёздами».</p>
+          <cite>— философия гостевого дома</cite>
+        </blockquote>
+
+        <div class="stats">
+          <div class="stat"><b>10</b><span>номеров и шале</span></div>
+          <div class="stat"><b>5,0</b><span>рейтинг на картах</span></div>
+          <div class="stat"><b>40</b><span>минут до Эльбруса</span></div>
+          <div class="stat"><b>54 м</b><span>до реки Баксан</span></div>
+        </div>
+      </div>
+
+      <div class="about__photos reveal">
+        <figure class="ph ph--tall">
+          <img src="img/gallery-1.jpg" alt="Балкон шале с видом на горы" loading="lazy">
+        </figure>
+        <figure class="ph ph--short">
+          <img src="img/gallery-2.jpg" alt="Горная долина с дикими цветами" loading="lazy">
+        </figure>
+        <div class="about__badge">
+          <b>5,0</b>
+          <span>рейтинг гостей<br>на картах</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Каталог домиков: светлая секция с «редакционной» сеткой -->
+  <section class="cabins" id="cabins">
+    <div class="cabins__blob cabins__blob--1" aria-hidden="true"></div>
+    <div class="cabins__blob cabins__blob--2" aria-hidden="true"></div>
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">Проживание</span>
+        <h2 class="sec-title">Домики и номера</h2>
+        <p class="sec-sub">Три разных сценария отдыха: флагманский шале у самой реки, люкс с панорамой хребта и уютный стандарт — выбирайте под свой ритм.</p>
+      </div>
+      <div id="cabins-grid"><!-- рендер из API /api/content --></div>
+    </div>
+  </section>
+
+  <!-- Бронирование -->
+  <section class="booking" id="booking">
+    <div class="booking__blob booking__blob--1" aria-hidden="true"></div>
+    <div class="booking__blob booking__blob--2" aria-hidden="true"></div>
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">Бронирование</span>
+        <h2 class="sec-title">Выберите даты и домик</h2>
+        <p class="sec-sub">Ночь заезда входит в проживание, день выезда — нет. Занятые даты в календаре уже подсвечены.</p>
+      </div>
+
+      <div class="booking-widget reveal">
+        <div class="booking__left">
+          <div class="booking__label">Домик</div>
+          <div class="cabin-options" role="radiogroup" aria-label="Выбор домика">
+            <!-- рендер из API -->
+          </div>
+
+          <div class="cal-toolbar">
+            <span class="booking__label" style="margin:0">Календарь · 2 месяца</span>
+            <div class="cal-toolbar__nav">
+              <button class="cal-nav-btn" id="cal-prev" aria-label="Предыдущий месяц">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button class="cal-nav-btn" id="cal-next" aria-label="Следующий месяц">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="cal-wrap" id="calendar"></div>
+          <div class="cal-hint-row">
+            <p id="cal-hint">Выберите даты заезда и выезда</p>
+            <button type="button" class="reset-btn" id="clear-dates">Сбросить даты</button>
+          </div>
+        </div>
+
+        <div class="booking__right">
+          <div class="booking__label">Ваша бронь</div>
+          <div class="summary-cabin" id="sum-cabin">—</div>
+
+          <div class="sum-fields" id="sum-fields" hidden>
+            <div class="sum-row"><span>Заезд</span><b id="sum-in">—</b></div>
+            <div class="sum-row"><span>Выезд</span><b id="sum-out">—</b></div>
+            <div class="sum-row"><span>Расчёт</span><b id="sum-calc">—</b></div>
+            <div class="sum-row"><span id="sum-nights">—</span><span></span></div>
+            <div class="sum-row sum-row--total"><span>Итого</span><b id="sum-total">—</b></div>
+          </div>
+          <p id="sum-empty">Отметьте в календаре дату заезда и выезда — стоимость посчитается автоматически.</p>
+
+          <form class="guest-form" id="booking-form" novalidate>
+            <div class="field">
+              <label for="guest-name">Имя гостя</label>
+              <input type="text" id="guest-name" placeholder="Иван Иванов" autocomplete="name" required>
+              <span class="field__msg">Укажите имя — только буквы, минимум 2 символа</span>
+            </div>
+            <div class="field">
+              <label for="guest-phone">Контактный телефон</label>
+              <input type="tel" id="guest-phone" placeholder="+7 (999) 123-45-67" autocomplete="tel" required>
+              <span class="field__msg">Формат +7 (XXX) XXX-XX-XX</span>
+            </div>
+            <button type="submit" class="btn btn--primary" id="confirm-btn">Подтвердить бронирование</button>
+            <p class="booking-note">Бронь сохраняется в базе на сервере — она не пропадает после перезагрузки страницы или перезапуска приложения.</p>
+          </form>
+        </div>
+      </div>
+
+      <div class="my-bookings reveal">
+        <div class="my-bookings__head">
+          <h3>Брони в системе <span class="count" id="bookings-count">0</span></h3>
+          <button class="link-btn" id="clear-demo">Удалить демо-данные</button>
+        </div>
+        <div id="bookings-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Услуги -->
+  <section class="services" id="services">
+    <div class="services__blob services__blob--1" aria-hidden="true"></div>
+    <div class="services__blob services__blob--2" aria-hidden="true"></div>
+    <div class="container">
+      <div class="sec-head center reveal">
+        <span class="sec-kicker">Активности</span>
+        <h2 class="sec-title">Услуги комплекса</h2>
+        <p class="sec-sub">Джип-туры по ущельям, конные прогулки, баня с купелью и выезды к самым живописным точкам Кабардино-Балкарии.</p>
+      </div>
+      <div class="services-grid" id="services-grid"><!-- рендер из API --></div>
+
+      <div class="services__note reveal">
+        <div class="services__note-item">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><path d="M4 11h16v5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5z"/><path d="M7 17v2M17 17v2"/></svg>
+          <span>Трансфер включён — заберём от шале и вернём к ужину</span>
+        </div>
+        <div class="services__note-item">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.8-7-11a7 7 0 0 1 14 0c0 5.2-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <span>Проводят местные гиды — родом из Баксанского ущелья</span>
+        </div>
+        <div class="services__note-item">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4L13.4 20.6a2 2 0 0 1-2.8 0l-7-7A2 2 0 0 1 3 12.2V5a2 2 0 0 1 2-2h7.2a2 2 0 0 1 1.4.6l7 7a2 2 0 0 1 0 2.8z"/><circle cx="7.8" cy="7.8" r="1.4"/></svg>
+          <span>Комбо: две услуги за один день — скидка 10%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section class="contacts" id="contacts">
+    <div class="container">
+      <div class="contacts-grid">
+        <div class="contact-card reveal">
+          <span class="sec-kicker">Контакты</span>
+          <h3>Как нас найти</h3>
+          <div class="contact-line"><span class="k">Адрес</span><span class="v">Кабардино-Балкария, Эльбрусский район, Баксанское ущелье, г. Тырныауз</span></div>
+          <div class="contact-line"><span class="k">Телефон</span><span class="v"><a href="tel:+79275013105">+7 (927) 501-31-05</a></span></div>
+          <div class="contact-line"><span class="k">Заезд / выезд</span><span class="v">с 14:00 / до 12:00</span></div>
+          <div class="contact-line"><span class="k">Ориентиры</span><span class="v">63 км от Нальчика · 29 км до Терскола · 40 минут до Эльбруса</span></div>
+          <div class="contact-line"><span class="k">На машине</span><span class="v">Бесплатная парковка на территории</span></div>
+        </div>
+        <div class="contacts-cta reveal">
+          <div class="contacts-cta__photo" role="img" aria-label="Эльбрус над альпийскими лугами"></div>
+          <span class="contacts-cta__tag">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18 L9 8 L13 14 L16 10 L21 18 Z"/></svg>
+            Эльбрус — 40 минут от террасы
+          </span>
+          <div class="contacts-cta__body">
+            <p>Есть вопрос по датам или хочется собрать отдых под себя — джип-тур, баня и правильный домик? Позвоните, мы всё подскажем и посчитаем.</p>
+            <div class="contacts-cta__btns">
+              <a href="tel:+79275013105" class="btn btn--primary">+7 (927) 501-31-05</a>
+              <a href="#booking" class="btn btn--outline">Забронировать онлайн</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Подвал: крупный телефон + соцсети (как в референсе) -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="container footer__phone-row">
+        <a href="tel:+79275013105" class="footer__phone">
+          <span class="footer__phone-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.7 1.9z"/></svg>
+          </span>
+          <span class="footer__phone-num">+7 (927) <em>501-31-05</em></span>
+        </a>
+        <a href="#booking" class="btn btn--primary footer__cta">Забронировать</a>
+      </div>
+    </div>
+    <div class="container footer__inner">
+      <a href="#top" class="logo">
+        <span class="logo__mark">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18 L9 8 L13 14 L16 10 L21 18 Z"/></svg>
+        </span>
+        <span class="logo__name"><span class="logo__line">Философия <em>гор</em></span></span>
+      </a>
+
+      <div class="footer__social" aria-label="Мы в соцсетях">
+        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5h1.65V4.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.45-4 4.1v2.3H7.6V14h2.7v8h3.2z"/></svg>
+        </a>
+        <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M22 5.8c-.75.35-1.55.55-2.4.65a4.2 4.2 0 0 0 1.85-2.3c-.8.5-1.7.8-2.6 1a4.1 4.1 0 0 0-7 3.75A11.7 11.7 0 0 1 3.4 4.6a4.1 4.1 0 0 0 1.25 5.5c-.65 0-1.3-.2-1.85-.5 0 2 1.4 3.65 3.35 4.05-.6.15-1.25.2-1.85.05.55 1.65 2.05 2.85 3.85 2.9A8.2 8.2 0 0 1 2 18.4a11.6 11.6 0 0 0 6.3 1.85c7.55 0 11.7-6.3 11.7-11.75v-.55A8.1 8.1 0 0 0 22 5.8z"/></svg>
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://pinterest.com" target="_blank" rel="noopener" aria-label="Pinterest">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.65 19.3c-.1-.8-.2-2 .05-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.45 1.8-2.45.85 0 1.25.65 1.25 1.4 0 .85-.55 2.15-.8 3.35-.2 1 .5 1.8 1.5 1.8 1.8 0 3.2-1.9 3.2-4.65 0-2.4-1.75-4.1-4.25-4.1-2.9 0-4.6 2.15-4.6 4.4 0 .85.35 1.8.75 2.3.1.1.1.2.05.3l-.3 1.15c-.05.2-.15.25-.35.15-1.25-.6-2-2.45-2-3.95 0-3.2 2.35-6.15 6.75-6.15 3.55 0 6.3 2.5 6.3 5.9 0 3.5-2.25 6.35-5.35 6.35-1.05 0-2.05-.55-2.35-1.2l-.65 2.45c-.25.9-.9 2.05-1.35 2.75A10 10 0 1 0 12 2z"/></svg>
+        </a>
+        <a href="https://google.com" target="_blank" rel="noopener" aria-label="Google">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M21.35 11.1H12v3.3h5.35c-.5 2.35-2.55 3.35-5.35 3.35a6.35 6.35 0 0 1 0-12.7c1.65 0 3.1.6 4.2 1.65l2.45-2.4A9.6 9.6 0 0 0 12 2a10 10 0 0 0 0 20c5.8 0 9.7-4.05 9.7-9.75 0-.4-.15-.75-.35-1.15z"/></svg>
+        </a>
+      </div>
+
+      <span>© <span id="year"></span> Гостевой дом «Философия гор» · Кабардино-Балкария, Тырныауз</span>
+      <span>Сервис бронирования · Node.js + Express</span>
+      <a href="/admin" class="footer__admin">Админ-панель</a>
+    </div>
+  </footer>
+
+  <!-- Модальное окно записи на услугу -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal__card">
+      <div class="modal__head">
+        <div>
+          <h3 id="modal-title">Услуга</h3>
+          <p class="modal__price" id="modal-price"></p>
+        </div>
+        <button class="modal__close" id="modal-close" aria-label="Закрыть">&times;</button>
+      </div>
+      <form class="modal__form" id="req-form" novalidate>
+        <div class="field">
+          <label for="req-name">Ваше имя</label>
+          <input type="text" id="req-name" placeholder="Иван" required>
+          <span class="field__msg">Только буквы, минимум 2 символа</span>
+        </div>
+        <div class="field">
+          <label for="req-phone">Телефон для связи</label>
+          <input type="tel" id="req-phone" placeholder="+7 (999) 123-45-67" required>
+          <span class="field__msg">Формат +7 (XXX) XXX-XX-XX</span>
+        </div>
+        <button type="submit" class="btn btn--primary">Отправить заявку</button>
+        <p class="booking-note">Заявка уходит на сервер, мы перезвоним и подтвердим время.</p>
+      </form>
+      <button class="btn btn--outline" id="modal-cancel" style="width:100%;margin-top:12px">Отмена</button>
+    </div>
+  </div>
+
+  <!-- Тосты -->
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "filosofiya-gor",
+  "version": "1.0.0",
+  "description": "Сервис бронирования гостевого дома «Философия гор» (КБР, Баксанское ущелье, Тырныауз)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
